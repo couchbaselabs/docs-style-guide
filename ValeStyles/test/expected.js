@@ -37,6 +37,7 @@ describe('run vale against test files', function () {
         delete item.Line
         delete item.Span
         delete item.Action
+        delete item.Suggestions // only in newer Vale versions
       }
 
       fs.writeFileSync(`${file}.actual`, JSON.stringify(actual, null, 2), 'utf8')
