@@ -1,7 +1,7 @@
 extends: conditional
-message: Use the full product name (Couchbase Autonomous Operator) first.
+message: Use the full product name (Couchbase Kubernetes Operator) first.
 level: error
 scope: text
 ignorecase: false
 first: \b(Operator)\b
-second: (Couchbase Autonomous )(Operator)
+second: (Couchbase Kubernetes )(Operator)
