@@ -3,6 +3,7 @@ const assert = require('assert')
 const fs = require('fs')
 const ok = specify
 const { spawnSync } = require('node:child_process')
+const { parseVale } = require('./lib/parse-vale.js')
 
 console.log(process.cwd())
 
@@ -22,7 +23,7 @@ describe('run vale against test files', function () {
     console.log("Failed to run vale", err)
   }
 
-  const output = JSON.parse(vale.stdout)
+  const output = parseVale(vale)
 
   for (const [file, actual] of Object.entries(output)) {
     ok(`testing ${file}`, function () {

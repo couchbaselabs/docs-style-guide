@@ -4,6 +4,7 @@ const fs = require('fs')
 const os = require('os')
 const ok = specify
 const { spawnSync } = require('node:child_process')
+const { parseVale } = require('./lib/parse-vale.js')
 const { escape } = require('lodash')
 const { before, describe } = require('node:test')
 const yaml = require('js-yaml')
@@ -61,7 +62,7 @@ describe(`Report Vale tests against specific styles - output to file://${process
       console.log("Failed to run vale", err)
     }
 
-    let valeout = JSON.parse(vale.stdout)
+    let valeout = parseVale(vale)
 
     const results = tests.map(
       function([check, config, fixtures]) {
