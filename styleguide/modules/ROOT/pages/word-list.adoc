@@ -170,8 +170,8 @@ Do not capitalize `pipeline`.
 | `ConfigProviderBase` | Follow the capitalization and spelling set in the code. 
 | Couchbase | Follow the official capitalization as set by Couchbase.
 For more information, see xref:capitalization.adoc[].
-| Couchbase Autonomous Operator (CAO) | Follow the official capitalization as set by Couchbase.
-For more information, see xref:capitalization.adoc[].
+| Couchbase Autonomous Operator | Product name for Operator versions 2.9 and earlier.
+For later versions, use <<couchbase-kubernetes-operator,Couchbase Kubernetes Operator>>.
 | Couchbase Capella | `Couchbase Cloud` or `Couchbase Managed Cloud` in legacy documentation.
 Use `operational cluster` if you need to specify which type of Capella instance, as opposed to Capella Analytics.
 Write as `Couchbase Capella` + `operational cluster` for the first use on a page.
@@ -187,6 +187,11 @@ Follow the official capitalization as set by Couchbase.
 For more information, see xref:capitalization.adoc[].
 | Couchbase Eventing Service | When referring to Couchbase Services, use title case. 
 | Couchbase Functions | Follow the official capitalization as set by Couchbase.
+For more information, see xref:capitalization.adoc[].
+| [[couchbase-kubernetes-operator]]Couchbase Kubernetes Operator | Write out for the first use on a page.
+Use `the Operator` for subsequent uses on a page.
+Do not use the acronym `CAO`.
+Follow the official capitalization as set by Couchbase.
 For more information, see xref:capitalization.adoc[].
 | Couchbase Managed Cloud | Legacy term for Couchbase Capella.
 Follow the official capitalization as set by Couchbase.

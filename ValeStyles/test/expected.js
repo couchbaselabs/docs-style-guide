@@ -3,10 +3,16 @@ const assert = require('assert')
 const fs = require('fs')
 const ok = specify
 const { spawnSync } = require('node:child_process')
+const { parseVale } = require('./lib/parse-vale.js')
 
 console.log(process.cwd())
 
 describe('run vale against test files', function () {
+
+  // Vale doesn't expand glob patterns, and spawnSync doesn't use a shell
+  const fixtures = fs.readdirSync('test/fixtures')
+    .filter(file => file.endsWith('.adoc'))
+    .map(file => `test/fixtures/${file}`)
 
   let vale
   try {
@@ -14,7 +20,7 @@ describe('run vale against test files', function () {
       'vale',
       [
         '--output', 'JSON',
-        'test/fixtures/*.adoc'
+        ...fixtures
       ]
     )
   }
@@ -22,7 +28,7 @@ describe('run vale against test files', function () {
     console.log("Failed to run vale", err)
   }
 
-  const output = JSON.parse(vale.stdout)
+  const output = parseVale(vale)
 
   for (const [file, actual] of Object.entries(output)) {
     ok(`testing ${file}`, function () {
@@ -31,6 +37,7 @@ describe('run vale against test files', function () {
         delete item.Line
         delete item.Span
         delete item.Action
+        delete item.Suggestions // only in newer Vale versions
       }
 
       fs.writeFileSync(`${file}.actual`, JSON.stringify(actual, null, 2), 'utf8')
