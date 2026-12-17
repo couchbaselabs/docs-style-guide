@@ -31,12 +31,12 @@ ConfigProviderBase
 Confluent Cloud
 cloud\.couchbase
 [Cc]loud service provider
-Couchbase Autonomous Operator
 Couchbase Backup Manager
 Couchbase Cluster Connection Protocol
 Couchbase Data Platform
 Couchbase Eventing Service
 Couchbase Functions
+Couchbase Kubernetes Operator
 Couchbase Monitoring and Observability Stack
 Couchbase Server
 Couchbase
