@@ -9,13 +9,18 @@ console.log(process.cwd())
 
 describe('run vale against test files', function () {
 
+  // Vale doesn't expand glob patterns, and spawnSync doesn't use a shell
+  const fixtures = fs.readdirSync('test/fixtures')
+    .filter(file => file.endsWith('.adoc'))
+    .map(file => `test/fixtures/${file}`)
+
   let vale
   try {
     vale = spawnSync(
       'vale',
       [
         '--output', 'JSON',
-        'test/fixtures/*.adoc'
+        ...fixtures
       ]
     )
   }
